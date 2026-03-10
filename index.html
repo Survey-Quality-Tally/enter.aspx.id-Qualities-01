@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SampleRoute Screening </title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #232526, #414345);
+      color: #fff;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+    .progress-container {
+      width: 300px; height: 20px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .progress-bar {
+      height: 100%; width: 0;
+      background: #ffcc00;
+      animation: load 20s linear forwards;
+    }
+    @keyframes load {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    h1 { font-size: 28px; margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="progress-container">
+    <div class="progress-bar"></div>
+  </div>
+  <h1></h1>
+  <script>
+    setTimeout(function() {
+      window.location.href = "https://qualtricsxmm7rzfs4bq.qualtrics.com/jfe/form/SV_0vNUHE2Zegm919Y";
+    }, 20000);
+  </script>
+</body>
+</html>
