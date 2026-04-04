@@ -9,33 +9,32 @@
       justify-content: center;
       align-items: center;
       height: 100vh;
+      background: #f0f0f0;
       font-family: Arial, sans-serif;
-      background-color: #f0f0f0;
     }
     #loading {
       font-size: 24px;
       font-weight: bold;
+      color: #333;
     }
   </style>
 </head>
 <body>
-  <div id="loading">Loading... Please wait</div>
+  <div id="loading"></div>
 
   <script>
-    // Generate a random 1000-digit number as a string
-    function randomBigNumber() {
-      let num = "";
+    // Step 1: Show loading screen for 5 seconds
+    setTimeout(() => {
+      // Step 2: Generate random 1000-digit number
+      let randomNumber = "";
       for (let i = 0; i < 1000; i++) {
-        num += Math.floor(Math.random() * 10);
+        randomNumber += Math.floor(Math.random() * 10);
       }
-      return num;
-    }
 
-    function startRedirect() {
-      // First redirect with token + 1000-digit number
-      window.location.href = "?token" + randomBigNumber();
+      // Redirect to ?token1=<randomNumber>
+      window.location.href = window.location.pathname + "?token1=" + randomNumber;
 
-      // After 3 seconds, go to random survey
+      // Step 3: After 3 seconds, redirect to random survey
       setTimeout(() => {
         const surveys = [
           "https://screeningopenionbd.github.io/Screening.aspx.mysurveyvzRouting-01/",
@@ -45,17 +44,8 @@
         const randomSurvey = surveys[Math.floor(Math.random() * surveys.length)];
         window.location.href = randomSurvey;
       }, 3000);
-    }
 
-    // Show loading screen for 5 seconds, then start redirect
-    setTimeout(startRedirect, 5000);
+    }, 5000);
   </script>
 </body>
 </html>
-
-    // Show loading screen for 5 seconds, then start sequence
-    setTimeout(redirectSequence, 5000);
-  </script>
-</body>
-</html>
-
