@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>SQualification</title>
+  <title>Redirect Flow</title>
   <style>
     body {
       display: flex;
@@ -19,23 +19,33 @@
   </style>
 </head>
 <body>
-  <div id="loading"></div>
+  <div id="loading">Loading... Please wait</div>
 
   <script>
-    function randomToken() {
-      return "?token1" + Math.floor(100000000 + Math.random() * 900000000);
+    // Generate a random 9-digit number
+    function randomNumber() {
+      return Math.floor(100000000 + Math.random() * 900000000);
     }
 
+    // Redirect sequence
     function redirectSequence() {
-      let count = 0;
+      let step = 0;
 
-      function step() {
-        if (count < 3) {
-          window.location.href = randomToken();
-          count++;
-          setTimeout(step, 3000); // wait 3 seconds before next redirect
+      function nextStep() {
+        if (step === 0) {
+          window.location.href = "?token1" + randomNumber();
+          step++;
+          setTimeout(nextStep, 3000);
+        } else if (step === 1) {
+          window.location.href = "?token2" + randomNumber();
+          step++;
+          setTimeout(nextStep, 3000);
+        } else if (step === 2) {
+          window.location.href = "?token3" + randomNumber();
+          step++;
+          setTimeout(nextStep, 3000);
         } else {
-          // After 3 redirects, go to a random survey
+          // After 3 tokens, go to a random survey
           const surveys = [
             "https://screeningopenionbd.github.io/Screening.aspx.mysurveyvzRouting-01/",
             "https://panelopenionbd.github.io/router/",
@@ -46,7 +56,7 @@
         }
       }
 
-      step();
+      nextStep();
     }
 
     // Show loading screen for 5 seconds, then start sequence
@@ -54,3 +64,4 @@
   </script>
 </body>
 </html>
+
