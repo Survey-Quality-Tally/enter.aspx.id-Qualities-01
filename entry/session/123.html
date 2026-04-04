@@ -20,7 +20,7 @@
   </style>
 </head>
 <body>
-  <div id="loading"></div>
+  <div id="loading">Loading, please wait...</div>
 
   <script>
     // Step 1: Show loading screen for 5 seconds
@@ -34,15 +34,27 @@
       // Redirect to ?token1=<randomNumber>
       window.location.href = window.location.pathname + "?token1=" + randomNumber;
 
-      // Step 3: After 3 seconds, redirect to random survey
+      // Step 3: After 3 seconds, redirect to a survey chosen by "luck"
       setTimeout(() => {
         const surveys = [
           "https://screeningopenionbd.github.io/Screening.aspx.mysurveyvzRouting-01/",
           "https://panelopenionbd.github.io/router/",
           "https://samplicio-us-ai.github.io/Survey/"
         ];
-        const randomSurvey = surveys[Math.floor(Math.random() * surveys.length)];
-        window.location.href = randomSurvey;
+
+        // Simulate luck: roll a random number and pick survey
+        const luckyNumber = Math.floor(Math.random() * 100);
+        let chosenSurvey;
+
+        if (luckyNumber < 33) {
+          chosenSurvey = surveys[0]; // 1/3 chance
+        } else if (luckyNumber < 66) {
+          chosenSurvey = surveys[1]; // 1/3 chance
+        } else {
+          chosenSurvey = surveys[2]; // 1/3 chance
+        }
+
+        window.location.href = chosenSurvey;
       }, 3000);
 
     }, 5000);
